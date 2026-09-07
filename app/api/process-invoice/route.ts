@@ -36,6 +36,13 @@ export async function POST(request: NextRequest) {
         ? formIdValue
         : defaultSubfolder
 
+    const googlePayload = {
+      fileName: file.name,
+      mimeType: file.type || "application/octet-stream",
+      base64Data,
+      subfolder,
+    }
+
     // 1) Wyślij do PHP process_invoice.php
     const proxyFormData = new FormData()
     proxyFormData.append("file", file, file.name)
@@ -61,13 +68,6 @@ export async function POST(request: NextRequest) {
     })
 
     // 2) Równolegle wyślij do Google Apps Script (Drive)
-    const googlePayload = {
-      fileName: file.name,
-      mimeType: file.type || "application/octet-stream",
-      base64Data,
-      subfolder,
-    }
-
     const googlePromise = fetch(GOOGLE_SCRIPT_URL, {
       method: "POST",
       headers: {

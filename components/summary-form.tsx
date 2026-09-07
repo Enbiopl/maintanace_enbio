@@ -84,6 +84,8 @@ const SUMMARY_TRANSLATIONS: Record<SummaryLang, Record<string, string>> = {
     "Numer seryjny": "Serial number",
     "Data zakupu": "Purchase date",
     "Nazwa firmy": "Company name",
+    "Wpisz nazwę swojej firmy lub swoje imię i nazwisko":
+      "Enter your company name or your first and last name",
     "NIP": "Tax ID",
     "Ulica": "Street",
     "Numer budynku": "Building number",
@@ -166,6 +168,8 @@ const SUMMARY_TRANSLATIONS: Record<SummaryLang, Record<string, string>> = {
     "Numer seryjny": "Número de serie",
     "Data zakupu": "Fecha de compra",
     "Nazwa firmy": "Nombre de la empresa",
+    "Wpisz nazwę swojej firmy lub swoje imię i nazwisko":
+      "Introduzca el nombre de su empresa o su nombre y apellidos",
     "NIP": "NIF/CIF",
     "Ulica": "Calle",
     "Numer lokalu": "Número de local",
@@ -232,6 +236,8 @@ const SUMMARY_TRANSLATIONS: Record<SummaryLang, Record<string, string>> = {
     "Numer seryjny": "Numéro de série",
     "Data zakupu": "Date d’achat",
     "Nazwa firmy": "Nom de l’entreprise",
+    "Wpisz nazwę swojej firmy lub swoje imię i nazwisko":
+      "Saisissez le nom de votre entreprise ou votre prénom et nom",
     "NIP": "N° fiscal",
     "Ulica": "Rue",
     "Numer lokalu": "N° d’appartement",
@@ -298,6 +304,8 @@ const SUMMARY_TRANSLATIONS: Record<SummaryLang, Record<string, string>> = {
     "Numer seryjny": "Seriennummer",
     "Data zakupu": "Kaufdatum",
     "Nazwa firmy": "Firmenname",
+    "Wpisz nazwę swojej firmy lub swoje imię i nazwisko":
+      "Geben Sie Ihren Firmennamen oder Ihren Vor- und Nachnamen ein",
     "NIP": "Steuer-ID",
     "Ulica": "Straße",
     "Numer lokalu": "Wohnungsnummer",
@@ -364,6 +372,8 @@ const SUMMARY_TRANSLATIONS: Record<SummaryLang, Record<string, string>> = {
     "Numer seryjny": "Numero di serie",
     "Data zakupu": "Data di acquisto",
     "Nazwa firmy": "Ragione sociale",
+    "Wpisz nazwę swojej firmy lub swoje imię i nazwisko":
+      "Inserisci il nome della tua azienda o il tuo nome e cognome",
     "NIP": "P.IVA",
     "Ulica": "Via",
     "Numer lokalu": "Numero civico",
@@ -430,6 +440,8 @@ const SUMMARY_TRANSLATIONS: Record<SummaryLang, Record<string, string>> = {
     "Numer seryjny": "Серійний номер",
     "Data zakupu": "Дата покупки",
     "Nazwa firmy": "Назва компанії",
+    "Wpisz nazwę swojej firmy lub swoje imię i nazwisko":
+      "Введіть назву своєї компанії або своє ім'я та прізвище",
     "NIP": "Податковий номер",
     "Ulica": "Вулиця",
     "Numer lokalu": "Номер помешкання",
@@ -496,6 +508,8 @@ const SUMMARY_TRANSLATIONS: Record<SummaryLang, Record<string, string>> = {
     "Numer seryjny": "Серийный номер",
     "Data zakupu": "Дата покупки",
     "Nazwa firmy": "Название компании",
+    "Wpisz nazwę swojej firmy lub swoje imię i nazwisko":
+      "Введите название своей компании или свое имя и фамилию",
     "NIP": "Налоговый номер",
     "Ulica": "Улица",
     "Numer lokalu": "Номер помещения",
@@ -562,6 +576,8 @@ const SUMMARY_TRANSLATIONS: Record<SummaryLang, Record<string, string>> = {
     "Numer seryjny": "Número de série",
     "Data zakupu": "Data de compra",
     "Nazwa firmy": "Nome da empresa",
+    "Wpisz nazwę swojej firmy lub swoje imię i nazwisko":
+      "Introduza o nome da sua empresa ou o seu nome e apelido",
     "NIP": "NIF",
     "Ulica": "Rua",
     "Numer lokalu": "Número de apartamento",
@@ -1079,9 +1095,6 @@ export default function SummaryForm({ formData, summaryData, onDataChange, onBac
       if (!isAccessory) {
         if (!contactData.companyName || !contactData.companyName.trim()) {
           errors.push(tr(language, "Nazwa firmy jest wymagana."))
-        }
-        if (!contactData.vatNumber || !contactData.vatNumber.trim()) {
-          errors.push(tr(language, "Numer VAT jest wymagany."))
         }
       }
 
@@ -1625,7 +1638,8 @@ export default function SummaryForm({ formData, summaryData, onDataChange, onBac
                 <>
               <div>
                 <Label className="text-gray-900 text-sm mb-2 block">
-                  {tr(language, "Nazwa firmy")} <span className="text-red-500">*</span>
+                  {tr(language, "Wpisz nazwę swojej firmy lub swoje imię i nazwisko")}{" "}
+                  <span className="text-red-500">*</span>
                 </Label>
                 <Input
                   value={contactData.companyName || ""}
@@ -1638,14 +1652,13 @@ export default function SummaryForm({ formData, summaryData, onDataChange, onBac
 
               <div>
                 <Label className="text-gray-900 text-sm mb-2 block">
-                  {tr(language, "Numer VAT")} <span className="text-red-500">*</span>
+                  {tr(language, "Numer VAT")}
                 </Label>
                 <Input
                   value={contactData.vatNumber || ""}
                   onChange={(e) => setContactData({ ...contactData, vatNumber: e.target.value })}
                   className={getInputStyles(contactData.vatNumber || "")}
                   placeholder={tr(language, "Wpisz numer VAT")}
-                  required
                 />
               </div>
                 </>

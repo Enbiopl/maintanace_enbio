@@ -133,6 +133,8 @@ const UI_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     "2. Dane kontaktowe": "2. Contact details (Delivery address)",
     "do przesyłki": "for shipment",
     "Nazwa firmy": "Company name",
+    "Wpisz nazwę swojej firmy lub swoje imię i nazwisko":
+      "Enter your company name or your first and last name",
     "Numer seryjny": "Serial number",
     "Wpisz nazwę firmy": "Enter company name",
     "Numer VAT": "VAT number",
@@ -287,6 +289,8 @@ const UI_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     "2. Dane kontaktowe": "2. Coordonnées (adresse de livraison)",
     "do przesyłki": "pour l'envoi",
     "Nazwa firmy": "Nom de l’entreprise",
+    "Wpisz nazwę swojej firmy lub swoje imię i nazwisko":
+      "Saisissez le nom de votre entreprise ou votre prénom et nom",
     "Wpisz nazwę firmy": "Saisissez le nom de l’entreprise",
     "Numer VAT": "Numéro de TVA",
     "Wpisz numer VAT": "Saisissez le numéro de TVA",
@@ -443,6 +447,8 @@ const UI_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     "2. Dane kontaktowe": "2. Datos de contacto (dirección de envío)",
     "do przesyłki": "para envío",
     "Nazwa firmy": "Nombre de la empresa",
+    "Wpisz nazwę swojej firmy lub swoje imię i nazwisko":
+      "Introduzca el nombre de su empresa o su nombre y apellidos",
     "Numer seryjny": "Número de serie",
     "Wpisz nazwę firmy": "Introduce el nombre de la empresa",
     "Wpisz numer": "Introduce el número de serie",
@@ -593,6 +599,8 @@ const UI_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     "2. Dane kontaktowe": "2. Kontaktdaten (Lieferadresse)",
     "do przesyłki": "für den Versand",
     "Nazwa firmy": "Firmenname",
+    "Wpisz nazwę swojej firmy lub swoje imię i nazwisko":
+      "Geben Sie Ihren Firmennamen oder Ihren Vor- und Nachnamen ein",
     "Numer seryjny": "Seriennummer",
     "Wpisz nazwę firmy": "Firmenname eingeben",
     "Wpisz numer": "Seriennummer eingeben",
@@ -745,6 +753,8 @@ const UI_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     "2. Dane kontaktowe": "2. Dati di contatto (indirizzo di consegna)",
     "do przesyłki": "per la spedizione",
     "Nazwa firmy": "Nome azienda",
+    "Wpisz nazwę swojej firmy lub swoje imię i nazwisko":
+      "Inserisci il nome della tua azienda o il tuo nome e cognome",
     "Numer seryjny": "Numero di serie",
     "Wpisz nazwę firmy": "Inserisci il nome dell'azienda",
     "Wpisz numer": "Inserisci il numero di serie",
@@ -894,6 +904,8 @@ const UI_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     "2. Dane kontaktowe": "2. Контактні дані (адреса доставки)",
     "do przesyłki": "для відправки",
     "Nazwa firmy": "Назва компанії",
+    "Wpisz nazwę swojej firmy lub swoje imię i nazwisko":
+      "Введіть назву своєї компанії або своє ім'я та прізвище",
     "Numer seryjny": "Серійний номер",
     "Wpisz nazwę firmy": "Введіть назву компанії",
     "Wpisz numer": "Введіть серійний номер",
@@ -1043,6 +1055,8 @@ const UI_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     "2. Dane kontaktowe": "2. Контактные данные (адрес доставки)",
     "do przesyłki": "для отправки",
     "Nazwa firmy": "Название компании",
+    "Wpisz nazwę swojej firmy lub swoje imię i nazwisko":
+      "Введите название своей компании или свое имя и фамилию",
     "Numer seryjny": "Серийный номер",
     "Wpisz nazwę firmy": "Введите название компании",
     "Wpisz numer": "Введите серийный номер",
@@ -1194,6 +1208,8 @@ const UI_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     "2. Dane kontaktowe": "2. Dados de contacto (endereço de entrega)",
     "do przesyłki": "para envio",
     "Nazwa firmy": "Nome da empresa",
+    "Wpisz nazwę swojej firmy lub swoje imię i nazwisko":
+      "Introduza o nome da sua empresa ou o seu nome e apelido",
     "Numer seryjny": "Número de série",
     "Wpisz nazwę firmy": "Introduza o nome da empresa",
     "Wpisz numer": "Introduza o número de série",
@@ -1680,16 +1696,10 @@ export default function NewComplaintForm() {
               error: result.error || tr(language, "Wystąpił błąd podczas przetwarzania faktury"),
             })
           } else {
-            // Zapisz dane faktury
-            console.log("Otrzymane dane faktury:", result) // Dodaj logowanie
-            setInvoiceData(result)
+            setInvoiceData(result.php ?? result)
             setFileUploadStatus({
               success: true,
             })
-
-            // Jeśli mamy dane nabywcy, uzupełnij formularz
-            console.log(result.data)
-            console.log(fileUploadStatus)
           }
         } else {
           const errorData = await response.json().catch(() => ({}))
@@ -1772,10 +1782,6 @@ export default function NewComplaintForm() {
       if (!formData.companyName?.trim()) {
         errors.push(tr(language, "Nazwa firmy jest wymagana."))
         newFieldErrors.companyName = true
-      }
-      if (!formData.vatNumber?.trim()) {
-        errors.push(tr(language, "Numer VAT jest wymagany."))
-        newFieldErrors.vatNumber = true
       }
     }
 
@@ -1933,9 +1939,6 @@ export default function NewComplaintForm() {
     if (selectedCategory === "autoclave") {
       if (!(summaryData?.companyName || "").trim()) {
         validationErrors.push(tr(language, "Nazwa firmy jest wymagana."))
-      }
-      if (!(summaryData?.vatNumber || "").trim()) {
-        validationErrors.push(tr(language, "Numer VAT jest wymagany."))
       }
     }
     if (validationErrors.length > 0) {
@@ -2810,7 +2813,8 @@ export default function NewComplaintForm() {
                   <>
                     <div>
                       <Label htmlFor="companyName" className="text-gray-900 text-[14px] font-normal mb-2 block">
-                        {tr(language, "Nazwa firmy")} <span className="text-red-500">*</span>
+                        {tr(language, "Wpisz nazwę swojej firmy lub swoje imię i nazwisko")}{" "}
+                        <span className="text-red-500">*</span>
                       </Label>
                       <Input
                           id="companyName"
@@ -2825,7 +2829,7 @@ export default function NewComplaintForm() {
 
                     <div>
                       <Label htmlFor="vatNumber" className="text-gray-900 text-[14px] font-normal mb-2 block">
-                        {tr(language, "Numer VAT")} <span className="text-red-500">*</span>
+                        {tr(language, "Numer VAT")}
                       </Label>
                       <Input
                           id="vatNumber"
@@ -2833,8 +2837,7 @@ export default function NewComplaintForm() {
                           value={formData.vatNumber || ""}
                           onChange={(e) => handleInputChange("vatNumber", e.target.value)}
                           placeholder={tr(language, "Wpisz numer VAT")}
-                          className={getInputStyles(formData.vatNumber || "", fieldErrors.vatNumber)}
-                          required
+                          className={getInputStyles(formData.vatNumber || "")}
                       />
                     </div>
                   </>
