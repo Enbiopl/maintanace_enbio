@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 
 const EXTERNAL_URL =
-  "https://file.sellasist.com/new_aireaderapp/api/forms/process_submit.php"
+  "https://enbiocom.usermd.net/new_aireaderapp/api/forms/process_submit.php"
 
 const GOOGLE_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbwTk90P4_zmsLk4VpPzWloQYGgPRX-xqryXKq8oRjhCYs6_cXmmsnXKUx6e4ePml56g3Q/exec"
